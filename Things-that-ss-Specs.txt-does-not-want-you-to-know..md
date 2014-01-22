@@ -1,0 +1,33 @@
+ss-Specs.txt a fantastic resource for decoding the data but it has gaps and ambiguous descriptions in places.
+
+## # Switches
+### Switch Actions
+Appear to have different action types(like triggers) controlled by 0x06 (int16) of the switches/panels tables (3.2.12) 
+
+
+## Triggers
+### ## ## Trigger Choice
+This appears to be a toggle.
+
+### Elevators
+Elevators can move the floor, move the ceiling or both. It appears that ridiculously high values indicate what you should ignore.
+
+## Objects
+ss-Specs is a slightly misleading in it's description of the master object list in 3.2.1. The object type is the subclass number and the class index at 0x03 is the index in the sub table
+
+Big thing to watch out for. Object references to other objects are based on the master table index. Try and avoid using the xref table beyond positioning objects and save yourself some headaches when figuring out what is what.
+
+
+## Lighting
+My current theory on this is that the high and low values of the lighting flag (3.1.4) combines to form a number 0-255 (lightest to darkest). Flickering appears to be controlled by Null triggers (and this is based on visual observations in various parts of the game) which affect an area of 3x3 tiles. Again this is totally unproven.
+
+## Tilemap
+Some open tiles (type 1) will have slopes on them. These should be ignored.
+Understanding steepness: The number is the amount of "steps" up or down that the slope goes up/down
+The value at 0x10(int32) of the tile map is crucial as it controls the vertical scale of the levels. All heights need to be shifted based upon this value (HeightUnits) as follows:
+`SHOCK_CEILING_HEIGHT = ((256 >> HeightUnits) * 8 >>3); //the top of the level`
+
+and for individual tile heights:
+` LevelInfo[x][y].floorHeight = ((LevelInfo[x][y].floorHeight <<3) >> HeightUnits)*8 >>3;`
+
+Note: I cribbed my implementation of this from Abysmal for this bit of code.
