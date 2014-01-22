@@ -6,7 +6,7 @@ Appear to have different action types(like triggers) controlled by 0x06 (int16) 
 
 
 ## Triggers
-### ## ## Trigger Choice
+Trigger Choice
 This appears to be a toggle.
 
 ### Elevators
