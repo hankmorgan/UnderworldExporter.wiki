@@ -31,3 +31,6 @@ and for individual tile heights:
 ` LevelInfo[x][y].floorHeight = ((LevelInfo[x][y].floorHeight <<3) >> HeightUnits)*8 >>3;`
 
 Note: I cribbed my implementation of this from Abysmal for this bit of code.
+
+Also from abysmal re slope flags in the tile map
+> // TSSHP's ss-spec.txt says bits 13-12 but it's bits 11-10
