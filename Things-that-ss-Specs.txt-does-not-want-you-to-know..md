@@ -23,7 +23,9 @@ My current theory on this is that the high and low values of the lighting flag (
 
 ## Tilemap
 Some open tiles (type 1) will have slopes on them. These should be ignored.
-Understanding steepness: The number is the amount of "steps" up or down that the slope goes up/down
+
+Understanding steepness: The number is the amount of "steps" up or down that the slope goes up/down.
+
 The value at 0x10(int32) of the tile map is crucial as it controls the vertical scale of the levels. All heights need to be shifted based upon this value (HeightUnits) as follows:
 `SHOCK_CEILING_HEIGHT = ((256 >> HeightUnits) * 8 >>3); //the top of the level`
 
