@@ -9,6 +9,11 @@ Appear to have different action types(like triggers) controlled by 0x06 (int16) 
 Trigger Choice
 This appears to be a toggle.
 
+## Current repulsor theory.
+value (int8) at offset 21d of the subclass table is the target height (if not set then it's up to the ceiling)
+value (int8) at offset 24d of the subclass table is for direction. 0 is for going up. 1 is for pushing down
+value (int8) at offset 22d of the subclass table is for flags?
+
 ### Elevators
 Elevators can move the floor, move the ceiling or both. It appears that ridiculously high values indicate what you should ignore.
 
