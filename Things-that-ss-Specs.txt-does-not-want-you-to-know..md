@@ -9,6 +9,9 @@ Appear to have different action types(like triggers) controlled by 0x06 (int16) 
 Trigger Choice
 This appears to be a toggle.
 
+Trigger Change type.
+For something like a forcefield this trigger will turn the object into an invisible place holder (great lords!). The change is within a subclass.
+
 ## Current repulsor theory.
 
 Value (int8) at offset 21d of the subclass table is the target height (if not set then it's up to the ceiling)
@@ -25,7 +28,8 @@ ss-Specs is a slightly misleading in it's description of the master object list 
 
 Big thing to watch out for. Object references to other objects are based on the master table index. Try and avoid using the xref table beyond positioning objects and save yourself some headaches when figuring out what is what.
 
-
+## Doors
+ss-specs seem to think that the subclass contains a value linking to a trigger xref. I can't seem to match up my values with this (either master/xref values). However the value seems to be set for all locked doors. That opened via a trigger/switch. The value is cleared when unlocked. Could the reference be to a variable in memory that behaves like UW a_lock objects?? 
 ## Lighting
 My current theory on this is that the high and low values of the lighting flag (3.1.4) combines to form a number 0-255 (lightest to darkest). Flickering appears to be controlled by Null triggers (and this is based on visual observations in various parts of the game) which affect an area of 3x3 tiles. Again this is totally unproven.
 
