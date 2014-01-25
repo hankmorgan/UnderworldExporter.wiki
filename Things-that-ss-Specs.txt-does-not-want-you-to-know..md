@@ -21,7 +21,7 @@ Value (int8) at offset 24d of the subclass table is for direction. 0 is for goin
 Value (int8) at offset 22d of the subclass table is for flags?
 
 ### Elevators
-Elevators can move the floor, move the ceiling or both. It appears that ridiculously high values indicate what you should ignore.
+Elevators can move the floor, move the ceiling or both. It appears that ridiculously high values indicate what you should ignore. If you are like me and think the big blast door (to the north of where you start) on level 1 is a good example for testing then keep in mind it's slightly bugged in SS1. It won't return to it's start position or appear to stop when it reaches the floor due to it's sloped ceiling.
 
 ## Objects
 ss-Specs is a slightly misleading in it's description of the master object list in 3.2.1. The object type is the subclass number and the class index at 0x03 is the index in the sub table
