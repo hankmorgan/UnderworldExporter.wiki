@@ -31,7 +31,23 @@ Big thing to watch out for. Object references to other objects are based on the 
 ## Doors
 ss-specs seem to think that the subclass contains a value linking to a trigger xref. I can't seem to match up my values with this (either master/xref values). However the value seems to be set for all locked doors. That opened via a trigger/switch. The value is cleared when unlocked. Could the reference be to a variable in memory that behaves like UW a_lock objects?? 
 ## Lighting
-My current theory on this is that the high and low values of the lighting flag (3.1.4) combines to form a number 0-255 (lightest to darkest). Flickering appears to be controlled by Null triggers (and this is based on visual observations in various parts of the game) which affect an area of 3x3 tiles. Again this is totally unproven.
+Previous assumption about lighting is wrong. Following quote is from the SSHP's mailing list archive
+> 
+I believe that I have finally cracked the System Shock lightmap system.
+Each tile has 2 light (well, dark really) fields, "upper" and "lower" of 4
+bits each, in the tile flags (bits 24-27 upper and 16-19 lower). The way
+this is mapped onto vertices is very simple, which is probably why I had
+such trouble figuring it out. If a vertex belongs to a ceiling or is one
+of the top vertices of a wall panel it gets the "upper" light value. If it
+belongs to a floor or is one of the bottom vertices of a wall panel it
+gets the "lower" light value. Surfaces are then Gouraud-shaded in the
+usual way. 
+
+> Dynamic lighting uses the last "state" byte of a tile definition. The 2
+nybbles of this byte are subtracted from the upper and lower dark values
+before performing any lighting calculations.
+
+Flickering appears to be controlled by Null triggers (and this is based on visual observations in various parts of the game) which affect an area of 3x3 tiles. Again this is totally unproven.
 
 ## Tilemap
 Some open tiles (type 1) will have slopes on them. These should be ignored.
