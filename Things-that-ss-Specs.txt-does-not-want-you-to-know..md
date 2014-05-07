@@ -12,6 +12,8 @@ This appears to be a toggle.
 Trigger Change type.
 For something like a forcefield this trigger will turn the object into an invisible place holder (great lords!). The change is within a subclass.
 
+There are also some triggers which only appear to happen rarely. Eg Awakening sleeping drones.
+
 ## Current repulsor theory.
 
 Value (int8) at offset 21d of the subclass table is the target height (if not set then it's up to the ceiling)
@@ -51,6 +53,7 @@ Flickering appears to be controlled by Null triggers. Some null triggers have an
 One cool bug/behaviour examples to see happening to is to play the game in very easy mode. Travel the long way around to the radiation trench on level 1 via Shodan's "hive" and when you arrive there the lights are not flickering. This is due to them being activated by an entry trigger at the door near the wire puzzle. 
 Another example is the light switch directly to the east of the start point that you get at via the wire puzzle outside the med bay door. It's control points extend outside of the room it is in and light up the wall near the wire puzzle. 
 Light switches can also control lights directly but are only set up to do so on level one. On all other levels it's handled by null triggers that are linked to the switch.
+Update:Maybe I'm wrong about the cycling. Perhaps the lighting trigger defines a target value for the light to change to from the tile shade value and there are different types of transition of this. Flickering, flashing and change.
 
 ## Tilemap
 Some open tiles (type 1) will have slopes on them. These should be ignored.
